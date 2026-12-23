@@ -48,6 +48,35 @@ class Tests
                 }
                 try { Audit.Scan(temp, set, at, new CancellationToken(true)); throw new Exception("cancel"); }
                 catch (OperationCanceledException) { Check(true, "cancel"); }
+                var approved = matches.First(x => Sync.Eligible(x));
+                Check(rows.Count(x => x.Email == approved.Email && Sync.Eligible(x)) == 1, "one eligible duplicate");
+                Check(!rows.Where(x => x.Status == "CA" || x.Status == "Unreadable").Any(Sync.Eligible), "reject CA and invalid");
+                var bytes = Sync.Verify(temp, approved, at, c => true);
+                try { Sync.Verify(temp, approved, at, c => false); throw new Exception("trust"); }
+                catch (System.Security.Cryptography.CryptographicException) { Check(true, "trust required"); }
+                Check(!Sync.Trusted(cert), "untrusted test chain");
+                var collection = new X509Certificate2Collection(cert);
+                Check(Sync.Recipient("RECIPIENT@example.com", collection, at, c => true) == "Present", "recipient");
+                Check(Sync.Recipient("recipient@example.com", collection, at, c => false) == "Missing", "invalid recipient chain");
+                Check(Sync.Recipient("unresolved", collection, at, c => true) == "Unknown", "unresolved");
+                using (var renewed = new X509Certificate2(Path.Combine(fixtures, "renewed.pem")))
+                {
+                    collection.Add(renewed);
+                    Check(Sync.Recipient(approved.Email, collection, at, c => true) == "Multiple", "renewal conflict");
+                }
+                using (var isolated = new X509Store("MimeDeckTest" + Guid.NewGuid().ToString("N"), StoreLocation.CurrentUser))
+                {
+                    isolated.Open(OpenFlags.ReadWrite);
+                    try
+                    {
+                        Check(Sync.Add(isolated, bytes), "real store write");
+                        Check(!Sync.Add(isolated, bytes) && isolated.Certificates.Count == 1, "repeat sync");
+                    }
+                    finally { isolated.Remove(cert); }
+                }
+                File.Copy(Path.Combine(src, "untrusted.cer"), Path.Combine(temp, approved.File), true);
+                try { Sync.Verify(temp, approved, at, c => true); throw new Exception("swapped"); }
+                catch (InvalidDataException) { Check(true, "changed after review"); }
             }
         }
         finally { Directory.Delete(temp, true); }

@@ -7,7 +7,7 @@ try {
     if ($LASTEXITCODE) { throw 'Cannot install WiX' }
     New-Item -Type Directory -Force bin/packages | Out-Null
     foreach ($arch in 'x86','x64') {
-        $msi = "$PSScriptRoot\bin\packages\MimeDeck-Outlook-0.1.0-$arch.msi"
+        $msi = "$PSScriptRoot\bin\packages\MimeDeck-Outlook-0.2.0-$arch.msi"
         ./obj/tools/wix.exe build Installer.wxs -arch $arch -o $msi
         if ($LASTEXITCODE) { throw "Packaging failed for $arch" }
         if ($TestInstall) {

@@ -13,9 +13,9 @@
     <OfficeApplication>Outlook</OfficeApplication>
     <LoadBehavior>3</LoadBehavior>
     <FriendlyName>MimeDeck</FriendlyName>
-    <OfficeApplicationDescription>Audit public S/MIME certificates</OfficeApplicationDescription>
+    <OfficeApplicationDescription>Import public S/MIME certificates</OfficeApplicationDescription>
     <SignManifests>true</SignManifests>
-    <ApplicationVersion>0.1.0.0</ApplicationVersion>
+    <ApplicationVersion>0.2.0.0</ApplicationVersion>
     <BootstrapperEnabled>false</BootstrapperEnabled>
     <VSToolsPath Condition="'$(VSToolsPath)'==''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>

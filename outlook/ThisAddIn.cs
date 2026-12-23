@@ -1,9 +1,10 @@
 using System;
 using System.Runtime.InteropServices;
+using Outlook = Microsoft.Office.Interop.Outlook;
 using Office = Microsoft.Office.Core;
 
 [assembly: ComVisible(false)]
-[assembly: System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.2.0.0")]
 
 namespace MimeDeck
 {
@@ -27,6 +28,12 @@ namespace MimeDeck
     {
         public string GetCustomUI(string ribbonID)
         {
+            if (ribbonID == "Microsoft.Outlook.Mail.Compose")
+                return @"<customUI xmlns='http://schemas.microsoft.com/office/2009/07/customui'>
+                  <ribbon><tabs><tab idMso='TabNewMailMessage'>
+                  <group id='MimeDeckCompose' label='MimeDeck'>
+                  <button id='MimeDeckCheck' size='large' label='S/MIME' imageMso='FilePermission' onAction='CheckRecipients'/>
+                  </group></tab></tabs></ribbon></customUI>";
             if (ribbonID != "Microsoft.Outlook.Explorer") return null;
             return @"<customUI xmlns='http://schemas.microsoft.com/office/2009/07/customui'>
               <ribbon><tabs><tab idMso='TabMail'>
@@ -37,7 +44,19 @@ namespace MimeDeck
 
         public void ShowAudit(Office.IRibbonControl control)
         {
-            using (var dialog = new AuditDialog()) dialog.ShowDialog();
+            var explorer = (Outlook.Explorer)control.Context;
+            using (var dialog = new AuditDialog(explorer.Session)) dialog.ShowDialog();
+        }
+
+        public void CheckRecipients(Office.IRibbonControl control)
+        {
+            try
+            {
+                var mail = ((Outlook.Inspector)control.Context).CurrentItem as Outlook.MailItem;
+                if (mail == null) return;
+                using (var dialog = new AuditDialog(mail.Session, OutlookBridge.Addresses(mail))) dialog.ShowDialog();
+            }
+            catch (Exception e) { System.Windows.Forms.MessageBox.Show(e.Message, "MimeDeck"); }
         }
     }
 }

@@ -13,7 +13,7 @@
 | Client | Status | Download and setup |
 | --- | --- | --- |
 | Thunderbird | Stable | [Latest XPI](https://github.com/Lipskus/MimeDeck/releases/latest) · [Installation](#try-mimedeck) |
-| Outlook Classic for Windows | Read-only development build | [Features, MSI testing and limitations](outlook/README.md) |
+| Outlook Classic for Windows | Review and import development build | [Features, MSI testing and limitations](outlook/README.md) |
 
 ## Thunderbird
 

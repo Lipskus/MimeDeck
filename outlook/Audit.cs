@@ -18,6 +18,7 @@ namespace MimeDeck
         public DateTime? Expires { get; set; }
         public string Issuer { get; set; }
         public string Sha256 { get; set; }
+        public string Result { get; set; }
     }
 
     public static class Audit
@@ -45,7 +46,7 @@ namespace MimeDeck
         }
 
         // Accept a single public certificate only. Never pass a PFX to the importer.
-        static X509Certificate2 Read(string path)
+        internal static X509Certificate2 Read(string path)
         {
             byte[] bytes;
             using (var file = File.OpenRead(path))
@@ -73,7 +74,7 @@ namespace MimeDeck
             return cert;
         }
 
-        static string Inspect(X509Certificate2 cert, string email, DateTime utc)
+        internal static string Inspect(X509Certificate2 cert, string email, DateTime utc)
         {
             var extensions = cert.Extensions.Cast<X509Extension>().ToArray();
             if (extensions.OfType<X509BasicConstraintsExtension>().Any(x => x.CertificateAuthority)) return "CA";
