@@ -1,0 +1,26 @@
+name: Outlook Classic
+on:
+  push:
+    paths: ['outlook/**', '.github/workflows/outlook.yml', 'tests/fixtures/make.sh', 'extension/ui-070/icon.png']
+  pull_request:
+    paths: ['outlook/**', '.github/workflows/outlook.yml', 'tests/fixtures/make.sh', 'extension/ui-070/icon.png']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Generate isolated test certificates
+        shell: bash
+        run: MSYS2_ARG_CONV_EXCL='*' bash tests/fixtures/make.sh
+      - name: Test public certificate audit
+        run: dotnet run --project outlook/tests -- tests/fixtures
+      - name: Build Outlook Classic
+        run: msbuild outlook/MimeDeck.csproj /restore /p:Configuration=Release /v:minimal
