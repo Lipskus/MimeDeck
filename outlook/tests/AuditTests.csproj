@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Audit.cs" Link="Audit.cs"/>
+    <Compile Include="../Sync.cs" Link="Sync.cs"/>
+  </ItemGroup>
+</Project>

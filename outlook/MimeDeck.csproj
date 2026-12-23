@@ -1,0 +1,50 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Release</Configuration>
+    <Platform>AnyCPU</Platform>
+    <ProjectGuid>{5052B622-1302-49F0-B308-A7758EE9FFDA}</ProjectGuid>
+    <ProjectTypeGuids>{BAA0C2D2-18E2-41B9-852F-F413020CAA33};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>MimeDeck</RootNamespace>
+    <AssemblyName>MimeDeck.Outlook</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <LangVersion>7.3</LangVersion>
+    <OfficeApplication>Outlook</OfficeApplication>
+    <LoadBehavior>3</LoadBehavior>
+    <FriendlyName>MimeDeck</FriendlyName>
+    <OfficeApplicationDescription>Import public S/MIME certificates</OfficeApplicationDescription>
+    <SignManifests>true</SignManifests>
+    <ApplicationVersion>0.2.0.0</ApplicationVersion>
+    <BootstrapperEnabled>false</BootstrapperEnabled>
+    <VSToolsPath Condition="'$(VSToolsPath)'==''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="Microsoft.CSharp"/>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.Windows.Forms"/>
+    <Reference Include="Microsoft.Office.Tools.v4.0.Framework"/>
+    <Reference Include="Microsoft.Office.Tools.Common"/>
+    <Reference Include="Microsoft.Office.Tools.Common.v4.0.Utilities"><Private>true</Private></Reference>
+    <Reference Include="Microsoft.Office.Tools.Outlook"/>
+    <Reference Include="Microsoft.VisualStudio.Tools.Applications.Runtime"/>
+    <Reference Include="Office"><EmbedInteropTypes>true</EmbedInteropTypes></Reference>
+    <Reference Include="Microsoft.Office.Interop.Outlook"><EmbedInteropTypes>true</EmbedInteropTypes></Reference>
+    <Compile Include="*.cs"/>
+    <EmbeddedResource Include="..\extension\ui-070\icon.png"><LogicalName>MimeDeck.png</LogicalName></EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+  <Import Project="$(VSToolsPath)\OfficeTools\Microsoft.VisualStudio.Tools.Office.targets"/>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{BAA0C2D2-18E2-41B9-852F-F413020CAA33}">
+        <ProjectProperties HostName="Outlook" OfficeVersion="15.0" VstxVersion="4.0" ApplicationType="Outlook" Language="cs"/>
+        <Host Name="Outlook" GeneratedCodeNamespace="MimeDeck" PublishedHash="0">
+          <HostItem Name="ThisAddIn" Code="ThisAddIn.cs" CanonicalName="AddIn" CanActivate="false" />
+        </Host>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

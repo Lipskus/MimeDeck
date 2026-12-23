@@ -1,0 +1,38 @@
+name: Outlook Classic
+on:
+  push:
+    paths: ['outlook/**', '.github/workflows/outlook.yml', 'tests/fixtures/make.sh', 'extension/ui-070/icon.png']
+  pull_request:
+    paths: ['outlook/**', '.github/workflows/outlook.yml', 'tests/fixtures/make.sh', 'extension/ui-070/icon.png']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Generate isolated test certificates
+        shell: bash
+        run: MSYS2_ARG_CONV_EXCL='*' bash tests/fixtures/make.sh
+      - name: Test public certificate audit
+        run: dotnet run --project outlook/tests -- tests/fixtures
+      - name: Build Outlook Classic
+        run: ./outlook/build.ps1
+      - name: Test compiled .NET Framework assembly (x86 and x64)
+        run: ./outlook/tests/Framework.ps1
+      - name: Build and verify both MSI installers
+        run: ./outlook/package.ps1 -TestInstall
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MimeDeck-Outlook-Classic-development
+          path: |
+            outlook/bin/packages/*.msi
+            outlook/bin/packages/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14

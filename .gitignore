@@ -14,3 +14,7 @@ tests/catest/*
 *.tar.xz
 .env
 .venv/
+/outlook/**/bin/
+/outlook/**/obj/
+/outlook/*.user
+/outlook/.vs/

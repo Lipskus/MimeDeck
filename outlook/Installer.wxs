@@ -1,0 +1,26 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="MimeDeck for Outlook Classic ($(sys.BUILDARCH))" Manufacturer="MimeDeck"
+           Version="0.2.0" UpgradeCode="B4663C69-CD58-4209-BBB2-B4572A209504" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer MimeDeck for Outlook is installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLDIR" Name="MimeDeck Outlook">
+        <Component Id="Utilities" Guid="*">
+          <File Source="bin\Release\Microsoft.Office.Tools.Common.v4.0.Utilities.dll" KeyPath="yes"/>
+        </Component>
+        <Component Id="AddIn" Guid="*">
+          <File Source="bin\Release\MimeDeck.Outlook.dll" KeyPath="yes"/>
+          <File Source="bin\Release\MimeDeck.Outlook.dll.manifest"/>
+          <File Source="bin\Release\MimeDeck.Outlook.vsto"/>
+          <RegistryKey Root="HKLM" Key="Software\Microsoft\Office\Outlook\Addins\MimeDeck.Outlook">
+            <RegistryValue Name="FriendlyName" Type="string" Value="MimeDeck"/>
+            <RegistryValue Name="Description" Type="string" Value="Import public S/MIME certificates"/>
+            <RegistryValue Name="LoadBehavior" Type="integer" Value="3"/>
+            <RegistryValue Name="Manifest" Type="string" Value="file:///[INSTALLDIR]MimeDeck.Outlook.vsto|vstolocal"/>
+          </RegistryKey>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Complete" Title="MimeDeck"><ComponentRef Id="AddIn"/><ComponentRef Id="Utilities"/></Feature>
+  </Package>
+</Wix>
