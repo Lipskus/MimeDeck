@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml"><img alt="Thunderbird tests" src="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License MPL 2.0" src="https://img.shields.io/badge/license-MPL_2.0-173259"></a>
-  <img alt="Release 0.9.8" src="https://img.shields.io/badge/release-0.9.8-2261e4">
+  <a href="https://github.com/Lipskus/MimeDeck/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Lipskus/MimeDeck"></a>
 </p>
 <p align="center"><a href="#try-mimedeck">Get started</a> · <a href="#certificate-sources">Sources</a> · <a href="#security-and-privacy">Security</a> · <a href="docs/guide-pl.md">Polski</a> · <a href="https://buycoffee.to/lipskus">☕ Buy me a coffee</a></p>
 
@@ -20,10 +20,9 @@ MimeDeck compares public certificates by SHA-256 fingerprint, shows which entrie
 
 The manifest targets Thunderbird 140.0 through 162.*. Use a disposable profile first. The extension uses a privileged Thunderbird Experiment with full access.
 
-1. Download [**MimeDeck-0.9.8.xpi**](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/MimeDeck-0.9.8.xpi) and [SHA256SUMS](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/SHA256SUMS) from the [release page](https://github.com/Lipskus/MimeDeck/releases/tag/v0.9.8).
-2. Verify the file using `sha256sum -c SHA256SUMS` or compare `Get-FileHash .\MimeDeck-0.9.8.xpi` on Windows with the published SHA-256.
-
-3. In Thunderbird, open **Add-ons and Themes → Extensions → ⚙ → Install Add-on From File** and select `MimeDeck-0.9.8.xpi`.
+1. Download the **MimeDeck XPI** and **SHA256SUMS** from the [latest release](https://github.com/Lipskus/MimeDeck/releases/latest).
+2. In the download directory, run `sha256sum -c SHA256SUMS` or compare the result of `Get-FileHash .\MimeDeck-*.xpi` on Windows with the published SHA-256.
+3. In Thunderbird, open **Add-ons and Themes → Extensions → ⚙ → Install Add-on From File** and select the downloaded XPI.
 4. Open MimeDeck from the toolbar. Choose **Source folders → Add source** and start in **Audit**. Select a folder containing public recipient certificates and run **Sync now**.
 5. Open **Comparison**. Review the addresses, issuer, validity and fingerprint before enabling imports.
 
@@ -106,6 +105,8 @@ for suite in tests/*.cjs; do node "$suite"; done
 ```
 
 The [compatibility workflow](.github/workflows/compatibility.yml) checks ESR, stable, Beta and Daily on Linux x86-64. Select **Run workflow → archive** for all stable and ESR point releases in the declared range. Above the manifest ceiling, a separate CI build raises only the upper version limit. A successful probe does not extend official compatibility.
+
+A version increase on `main` triggers [automatic publication](docs/testing.md#automatic-releases) once the package, UI and all four Thunderbird channels pass.
 
 See the [test guide](docs/testing.md) for native scenarios, dependencies and remaining manual checks. Screenshots come from Thunderbird 162.0 using synthetic data.
 

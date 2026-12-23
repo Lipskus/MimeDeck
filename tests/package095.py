@@ -2,7 +2,7 @@
 import zipfile,json,hashlib,subprocess,tempfile,re,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-dist=root/'dist'/'MimeDeck-0.9.8.xpi'
+from package_info import MANIFEST, VERSION, XPI as dist
 with tempfile.TemporaryDirectory() as d:
  target=Path(d)/'rebuilt.xpi'
  subprocess.run([sys.executable,str(root/'build.py'),'--output',str(target)],check=True)
@@ -12,11 +12,12 @@ with zipfile.ZipFile(dist) as z:
  names=z.namelist()
  assert len(set(names))==len(names)
  manifest=json.loads(z.read('manifest.json'))
- assert manifest['version']=='0.9.8'
+ assert manifest==MANIFEST and manifest['name']=='MimeDeck'
+ assert re.fullmatch(r'(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2}',VERSION)
  assert set(manifest['permissions'])=={'storage','alarms','notifications'}
  assert manifest['optional_permissions']==['https://*/*']
  assert manifest['browser_specific_settings']['gecko']['id']=='smime-certificate-sync@sailman.eu'
- assert manifest['browser_specific_settings']['gecko']['strict_max_version']=='162.*'
+ assert re.fullmatch(r'[1-9][0-9]*[.][*]',manifest['browser_specific_settings']['gecko']['strict_max_version'])
  exp=manifest['experiment_apis']['smimeNative']
  for entry in [*manifest['background']['scripts'],*manifest['icons'].values(),manifest['browser_action']['default_popup'],manifest['options_ui']['page'],exp['schema'],exp['parent']['script']]:
   assert entry in names,entry

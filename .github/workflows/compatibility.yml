@@ -2,12 +2,16 @@ name: Thunderbird compatibility
 on:
   push:
     branches: [main]
-    paths: ['extension/**', 'tests/**', 'ci/**', 'build.py', '.github/workflows/compatibility.yml']
+    paths: ['extension/**', 'tests/**', 'ci/**', 'build.py', '.github/workflows/compatibility.yml', '.github/workflows/auto-release.yml']
   pull_request:
   schedule:
     - cron: '42 5 * * *'
   workflow_dispatch:
     inputs:
+      publish:
+        description: Publish an unreleased version after full channel tests on main
+        type: boolean
+        default: false
       scope:
         description: 'Select builds. Archive includes every supported stable and ESR point release.'
         type: choice
@@ -24,9 +28,14 @@ jobs:
     timeout-minutes: 15
     outputs:
       builds: ${{ steps.plan.outputs.builds }}
+      version: ${{ steps.candidate.outputs.version }}
+      sha256: ${{ steps.candidate.outputs.sha256 }}
+      artifact: ${{ steps.candidate.outputs.artifact }}
+      publish: ${{ steps.candidate.outputs.publish }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          fetch-depth: 0
           persist-credentials: false
       - id: plan
         env:
@@ -34,6 +43,7 @@ jobs:
         run: python3 ci/plan.py
       - name: Build, validate and run unit tests
         run: |
+          python3 ci/test_release.py
           python3 build.py
           python3 tests/package095.py
           for suite in tests/*.cjs; do node "$suite"; done
@@ -44,8 +54,26 @@ jobs:
           .venv/bin/python -m playwright install --with-deps chromium --only-shell
           .venv/bin/python tests/ui071.py
           .venv/bin/python tests/ui090.py
+      - name: Determine release eligibility and hash the tested XPI
+        id: candidate
+        env:
+          BEFORE: ${{ github.event.before }}
+          PUBLISH: ${{ inputs.publish || false }}
+          SCOPE: ${{ inputs.scope || 'channels' }}
+        run: python3 ci/release.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.candidate.outputs.artifact }}
+          path: |
+            dist/MimeDeck-*.xpi
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
   native:
     needs: package
+    permissions:
+      contents: read
+      actions: read
     name: Thunderbird ${{ matrix.channel }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -62,12 +90,20 @@ jobs:
         env:
           CHANNEL: ${{ matrix.channel }}
         run: python3 ci/thunderbird.py resolve "$CHANNEL"
-      - name: Verify Mozilla archive and build disposable XPI
+      - name: Verify Mozilla archive and install dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y python3-cryptography libgtk-3-0t64 libasound2t64 libdbus-glib-1-2 iproute2
           python3 ci/thunderbird.py install
-          python3 build.py
+      - name: Verify the shared package before any compatibility probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.package.outputs.artifact }}
+          EXPECTED: ${{ needs.package.outputs.sha256 }}
+          VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" -n "$ARTIFACT" -D dist
+          echo "$EXPECTED  dist/MimeDeck-$VERSION.xpi" | sha256sum -c -
           python3 ci/thunderbird.py prepare
       - name: Test disposable profiles on loopback
         env:
@@ -80,3 +116,18 @@ jobs:
           path: report/
           retention-days: 14
           if-no-files-found: warn
+  release:
+    needs: [package, native]
+    if: >-
+      success() && github.repository == 'Lipskus/MimeDeck' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish && inputs.scope == 'channels')) &&
+      needs.package.outputs.publish == 'true'
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/auto-release.yml
+    with:
+      version: ${{ needs.package.outputs.version }}
+      sha256: ${{ needs.package.outputs.sha256 }}
+      artifact: ${{ needs.package.outputs.artifact }}

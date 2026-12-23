@@ -60,7 +60,7 @@ with tempfile.TemporaryDirectory() as td:
  new=lab.issue('new','alice2',alice,True,end=365)
  with client(sys.argv[1],lab,"alpha") as a,client(sys.argv[1],lab,"beta") as b:
   for c,label,addr,fp,source,dest,peer in [(a,'alice',alice,af,'b',bob,bf),(b,'bob',bob,bf,'a',alice,af)]:
-   assert c.open()=='0.9.8'
+   assert c.open()==VERSION
    c.identity(addr);c.assign(label,fp)
    c.settings(sources=[dict(path=str(lab.path/source),id='test')],mode='auto',scheduled=False,startup=False)
    assert c.call("sync")['imported']==1
@@ -71,6 +71,6 @@ with tempfile.TemporaryDirectory() as td:
   reply=compose(b,alice,'Green reply 095')
   read(a,reply,'Green reply 095')
   a.assign('alice2',new)
-  a.stop();a.start();assert a.open(None)=='0.9.8'
+  a.stop();a.start();assert a.open(None)==VERSION
   assert a.call('personal')['accounts'][0]['encryption']==next(x['dbKey'] for x in a.call('personal')['certs'] if x['fingerprint']==new)
   read(a,reply,'Green reply 095')

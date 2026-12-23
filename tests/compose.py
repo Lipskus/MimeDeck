@@ -1,3 +1,4 @@
+from package_info import XPI
 from marionette import Marionette
 from pathlib import Path
 import time, sys
@@ -29,7 +30,7 @@ const [root, path, done] = arguments;
     tabs.openTab("contentTab", {url: ext.baseURI.resolve("ui-070/index.html#certificates")});
     done({version:Services.appinfo.version, id:addon.id, url:ext.baseURI.spec, temporary:addon.temporarilyInstalled});
 })().catch(error => done({error:String(error),stack:error.stack}));
-""", root, str(Path("../dist/MimeDeck-0.9.8.xpi").resolve()), async_=True)
+""", root, str(XPI), async_=True)
 print(install, flush=True)
 assert "id" in install, install
 

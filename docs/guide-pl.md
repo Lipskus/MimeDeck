@@ -1,4 +1,4 @@
-# MimeDeck 0.9.8
+# MimeDeck
 
 [README in English](../README.md) · [Postaw mi kawę](https://buycoffee.to/lipskus)
 
@@ -10,7 +10,7 @@ Przycisk **Postaw mi kawę** znajdziesz pod ustawieniami w lewym menu oraz w sek
 
 ## Instalacja i pierwsze uruchomienie
 
-1. Pobierz [MimeDeck-0.9.8.xpi](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/MimeDeck-0.9.8.xpi) i sprawdź [sumę SHA-256](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/SHA256SUMS). W Thunderbirdzie otwórz **Menu → Dodatki i motywy → Rozszerzenia**. Z menu zębatki wybierz **Zainstaluj dodatek z pliku** i wskaż plik `MimeDeck-0.9.8.xpi`.
+1. Pobierz pliki XPI i SHA256SUMS z [najnowszego wydania](https://github.com/Lipskus/MimeDeck/releases/latest). Sprawdź sumę SHA-256. W Thunderbirdzie otwórz **Menu → Dodatki i motywy → Rozszerzenia**. Z menu zębatki wybierz **Zainstaluj dodatek z pliku** i wskaż pobrany plik XPI.
 2. Gdy kompilacja Thunderbirda wymaga podpisu dla stałej instalacji, do przeglądu użyj **Debuguj dodatki → Wczytaj tymczasowy dodatek** i wskaż XPI lub `extension/manifest.json`. Instalacja tymczasowa obowiązuje do ponownego uruchomienia Thunderbirda.
 3. Kliknij ikonę certyfikatu na pasku i wybierz **Otwórz panel**. Panel otworzysz również z ustawień dodatku.
 4. Jeżeli chcesz synchronizować certyfikaty odbiorców, w kreatorze wybierz HTTPS, WebDAV, folder lokalny, dysk mapowany lub ścieżkę UNC, np. `\\files.example.org\PKI\Certyfikaty`. Dostęp do udziału działa w kontekście konta Windows uruchamiającego Thunderbird.

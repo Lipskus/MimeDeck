@@ -9,8 +9,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.serialization import pkcs12
 from cryptography.x509.oid import NameOID,ExtendedKeyUsageOID
 from datetime import datetime,timezone,timedelta
-ROOT=Path(__file__).resolve().parents[1]
-XPI=ROOT/'dist'/'MimeDeck-0.9.8.xpi'
+from package_info import ROOT, VERSION, XPI
 def name(s):return x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,s)])
 def key():return rsa.generate_private_key(public_exponent=65537,key_size=2048)
 class Lab:

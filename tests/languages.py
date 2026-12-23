@@ -5,7 +5,7 @@ titles={'en':'Overview','pl':'Przegląd','de':'Übersicht','fr':'Vue d’ensembl
 with tempfile.TemporaryDirectory() as td:
  lab=Lab(td)
  with client(sys.argv[1],lab,'language') as c:
-  assert c.open()=='0.9.8'
+  assert c.open()==VERSION
   assert c.call('diagnostics')['nss']['count']==0
   for lang,title in titles.items():
    c.settings(language=lang)

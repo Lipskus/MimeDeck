@@ -1,6 +1,6 @@
 # Testing MimeDeck
 
-Run all examples from the project root. The historical digits in test filenames identify the original regression suite. The current target is 0.9.8.
+Run all examples from the project root. The historical digits in test filenames identify the original regression suite. The current target comes from `extension/manifest.json`.
 
 ## Local verification
 
@@ -28,7 +28,17 @@ To run migration separately, place the original `SMIME-Certificate-Sync-0.9.6.xp
 
 ## Compatibility checks
 
-The daily schedule and code changes exercise the latest builds in four channels. Individual channels and the full archive are available by manual dispatch. The downloader checks SHA-512 against Mozilla's published checksums and validates the application version. Artifacts contain build metadata and test logs for 14 days. They exclude profiles, private keys and XPI files. The compatibility workflow does not publish releases.
+The daily schedule and code changes exercise the latest builds in four channels. Individual channels and the full archive are available by manual dispatch. The downloader checks SHA-512 against Mozilla's published checksums and validates the application version. The original XPI and its SHA256SUMS file are retained together for 14 days. Separate channel reports contain build metadata and test logs. Profiles and private keys are excluded.
+
+## Automatic releases
+
+1. Increase `version` in `extension/manifest.json` using three numeric components. Merge the change into `main`.
+2. The package job builds the XPI, checks reproducibility, runs unit and UI tests and records the SHA-256. The ESR, stable, Beta and Daily jobs each verify that artifact before testing. Only a disposable copy can have its compatibility ceiling raised.
+3. After all checks pass, [auto-release.yml](../.github/workflows/auto-release.yml) downloads the original artifact without rebuilding, verifies its digest and manifest, and creates a stable Latest release tagged `vX.Y.Z` at the tested commit. GitHub generates change notes. The job verifies both downloads after publication.
+
+Existing tags and older versions are skipped. Scheduled runs, pull requests and partial test matrices cannot publish. The release job checks that the tested commit is still at the tip of main.
+
+If tests fail, fix the problem and use **Actions → Thunderbird compatibility → Run workflow** on **main** with **channels** and **Publish** selected to retry the same unreleased version. Manual runs default to testing only. If the release already exists, inspect its assets and bump the version for any correction.
 
 ## Windows and deployment testing
 
