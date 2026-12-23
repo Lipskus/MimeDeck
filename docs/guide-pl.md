@@ -8,6 +8,8 @@ Dodatek korzysta z Experiment API z pełnym dostępem. Przed odinstalowaniem od�
 
 Przycisk **Postaw mi kawę** znajdziesz pod ustawieniami w lewym menu oraz w sekcji **Informacje → O autorze**.
 
+Od wersji 0.9.9 Thunderbird sprawdza aktualizacje w GitHub Releases zgodnie z ustawieniami dodatków. Na wersję 0.9.8 lub starszą zainstaluj nowszy plik XPI bez odinstalowywania dodatku. GitHub otrzymuje standardowe żądania pobrania. Kanał aktualizacji wskazuje stabilny pakiet XPI, sumę SHA-256 i zakres zgodnych wersji Thunderbirda.
+
 ## Instalacja i pierwsze uruchomienie
 
 1. Pobierz pliki XPI i SHA256SUMS z [najnowszego wydania](https://github.com/Lipskus/MimeDeck/releases/latest). Sprawdź sumę SHA-256. W Thunderbirdzie otwórz **Menu → Dodatki i motywy → Rozszerzenia**. Z menu zębatki wybierz **Zainstaluj dodatek z pliku** i wskaż pobrany plik XPI.

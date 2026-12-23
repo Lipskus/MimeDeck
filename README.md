@@ -28,6 +28,8 @@ The manifest targets Thunderbird 140.0 through 162.*. Use a disposable profile f
 
 Upgrading from **S/MIME Certificate Sync**? Install over the existing extension. The add-on ID, saved settings, WebDAV references and policy preference are unchanged.
 
+From 0.9.9 Thunderbird checks the [GitHub update feed](https://github.com/Lipskus/MimeDeck/releases/latest/download/updates.json) according to your add-on preferences. Install once over 0.9.8 or earlier. The feed links to the tested stable XPI with SHA-256 and version bounds. GitHub receives normal download requests. The digest checks integrity and does not protect against compromise of the publishing account.
+
 ## Decide what gets imported
 
 | Mode | What happens during a scan |

@@ -3,11 +3,12 @@
   "homepage_url": "https://github.com/Lipskus/MimeDeck",
   "name": "MimeDeck",
   "description": "__MSG_extensionDescription__",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "default_locale": "en",
   "browser_specific_settings": {
     "gecko": {
       "id": "smime-certificate-sync@sailman.eu",
+      "update_url": "https://github.com/Lipskus/MimeDeck/releases/latest/download/updates.json",
       "strict_min_version": "140.0",
       "strict_max_version": "162.*"
     }
