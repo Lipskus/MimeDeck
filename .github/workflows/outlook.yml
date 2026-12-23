@@ -24,6 +24,8 @@ jobs:
         run: dotnet run --project outlook/tests -- tests/fixtures
       - name: Build Outlook Classic
         run: ./outlook/build.ps1
+      - name: Test compiled .NET Framework assembly (x86 and x64)
+        run: ./outlook/tests/Framework.ps1
       - name: Build and verify both MSI installers
         run: ./outlook/package.ps1 -TestInstall
       - uses: actions/upload-artifact@v4

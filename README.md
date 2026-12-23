@@ -2,13 +2,20 @@
   <img src="extension/ui-070/icon.png" width="106" alt="MimeDeck logo">
 </p>
 <h1 align="center">MimeDeck</h1>
-<p align="center"><strong>S/MIME certificate management for Thunderbird</strong></p>
+<p align="center"><strong>S/MIME certificate management for Thunderbird and Outlook Classic</strong></p>
 <p align="center">
   <a href="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml"><img alt="Thunderbird tests" src="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License MPL 2.0" src="https://img.shields.io/badge/license-MPL_2.0-173259"></a>
   <a href="https://github.com/Lipskus/MimeDeck/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Lipskus/MimeDeck"></a>
 </p>
 <p align="center"><a href="#try-mimedeck">Get started</a> · <a href="#certificate-sources">Sources</a> · <a href="#security-and-privacy">Security</a> · <a href="docs/guide-pl.md">Polski</a> · <a href="https://buycoffee.to/lipskus">☕ Buy me a coffee</a></p>
+
+| Client | Status | Download and setup |
+| --- | --- | --- |
+| Thunderbird | Stable | [Latest XPI](https://github.com/Lipskus/MimeDeck/releases/latest) · [Installation](#try-mimedeck) |
+| Outlook Classic for Windows | Read-only development build | [Features, MSI testing and limitations](outlook/README.md) |
+
+## Thunderbird
 
 A colleague renews a certificate. The new file is on the team share, the old one is still in your profile, and both carry the same address. **Which one will Thunderbird use?**
 
