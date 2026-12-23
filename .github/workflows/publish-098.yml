@@ -1,0 +1,38 @@
+name: Publish MimeDeck 0.9.8
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-098.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Lipskus/MimeDeck' && github.event.before == 'f91cd2b58d6f328a0ae0beec7c6f2e9db271a6bc'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Rebuild and compare with the tested package
+        run: |
+          set -euo pipefail
+          python3 build.py
+          python3 tests/package095.py
+          for suite in tests/*.cjs; do node "$suite"; done
+          cd dist
+          echo '1e56cb3395e27d027f09aa08c89362bf44d2c0b624547da2629ef9c0c75255b3  MimeDeck-0.9.8.xpi' > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Publish and verify the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release create v0.9.8 dist/MimeDeck-0.9.8.xpi dist/SHA256SUMS \
+            --target "$GITHUB_SHA" --latest --title 'MimeDeck 0.9.8' --notes-file docs/releases/0.9.8.md
+          gh api "repos/$GH_REPO/releases/latest" | jq -e '.tag_name == "v0.9.8" and .prerelease == false and .draft == false'
+          gh release download v0.9.8 -D verify
+          cmp dist/SHA256SUMS verify/SHA256SUMS
+          cd verify
+          sha256sum --check SHA256SUMS

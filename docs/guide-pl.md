@@ -2,7 +2,7 @@
 
 [README in English](../README.md) · [Postaw mi kawę](https://buycoffee.to/lipskus)
 
-Wersja testowa do zarządzania certyfikatami S/MIME w Thunderbirdzie. Zmiana nazwy zachowuje identyfikator dodatku, ustawienia i konfigurację źródeł. W menu **Ustawienia → Wygląd i język** dostępne są języki polski, angielski, niemiecki, francuski, hiszpański i włoski. Cztery nowe tłumaczenia wymagają korekty językowej.
+Dodatek do zarządzania certyfikatami S/MIME w Thunderbirdzie. Zmiana nazwy zachowuje identyfikator dodatku, ustawienia i konfigurację źródeł. W menu **Ustawienia → Wygląd i język** dostępne są języki polski, angielski, niemiecki, francuski, hiszpański i włoski. Cztery nowe tłumaczenia wymagają korekty językowej.
 
 Dodatek korzysta z Experiment API z pełnym dostępem. Przed odinstalowaniem odłącz źródła WebDAV. [Testy i ograniczenia](testing.md).
 
@@ -10,7 +10,7 @@ Przycisk **Postaw mi kawę** znajdziesz pod ustawieniami w lewym menu oraz w sek
 
 ## Instalacja i pierwsze uruchomienie
 
-1. W Thunderbird otwórz **Menu → Dodatki i motywy → Rozszerzenia**. Z menu zębatki wybierz **Zainstaluj dodatek z pliku** i wskaż plik `MimeDeck-0.9.8.xpi`.
+1. Pobierz [MimeDeck-0.9.8.xpi](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/MimeDeck-0.9.8.xpi) i sprawdź [sumę SHA-256](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/SHA256SUMS). W Thunderbirdzie otwórz **Menu → Dodatki i motywy → Rozszerzenia**. Z menu zębatki wybierz **Zainstaluj dodatek z pliku** i wskaż plik `MimeDeck-0.9.8.xpi`.
 2. Gdy kompilacja Thunderbirda wymaga podpisu dla stałej instalacji, do przeglądu użyj **Debuguj dodatki → Wczytaj tymczasowy dodatek** i wskaż XPI lub `extension/manifest.json`. Instalacja tymczasowa obowiązuje do ponownego uruchomienia Thunderbirda.
 3. Kliknij ikonę certyfikatu na pasku i wybierz **Otwórz panel**. Panel otworzysz również z ustawień dodatku.
 4. Jeżeli chcesz synchronizować certyfikaty odbiorców, w kreatorze wybierz HTTPS, WebDAV, folder lokalny, dysk mapowany lub ścieżkę UNC, np. `\\files.example.org\PKI\Certyfikaty`. Dostęp do udziału działa w kontekście konta Windows uruchamiającego Thunderbird.

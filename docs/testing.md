@@ -28,8 +28,10 @@ To run migration separately, place the original `SMIME-Certificate-Sync-0.9.6.xp
 
 ## Compatibility checks
 
-The daily schedule and code changes exercise the latest builds in four channels. Individual channels and the full archive are available by manual dispatch. The downloader checks SHA-512 against Mozilla's published checksums and validates the application version. Artifacts contain build metadata and test logs for 14 days. They exclude profiles, private keys and XPI files. No workflow publishes releases.
+The daily schedule and code changes exercise the latest builds in four channels. Individual channels and the full archive are available by manual dispatch. The downloader checks SHA-512 against Mozilla's published checksums and validates the application version. Artifacts contain build metadata and test logs for 14 days. They exclude profiles, private keys and XPI files. The compatibility workflow does not publish releases.
 
-## Before public distribution
+## Windows and deployment testing
+
+Manual testing is underway on Windows.
 
 Verify Windows 11, a real SMB share and VPN reconnects, operating-system credential prompts, native file pickers, existing production policies and translated text with native speakers. Check the current channel results in Actions. A green Linux run alone does not cover those environments.

@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml"><img alt="Thunderbird tests" src="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License MPL 2.0" src="https://img.shields.io/badge/license-MPL_2.0-173259"></a>
-  <img alt="Test build 0.9.8" src="https://img.shields.io/badge/test_build-0.9.8-2261e4">
+  <img alt="Release 0.9.8" src="https://img.shields.io/badge/release-0.9.8-2261e4">
 </p>
 <p align="center"><a href="#try-mimedeck">Get started</a> · <a href="#certificate-sources">Sources</a> · <a href="#security-and-privacy">Security</a> · <a href="docs/guide-pl.md">Polski</a> · <a href="https://buycoffee.to/lipskus">☕ Buy me a coffee</a></p>
 
@@ -18,16 +18,12 @@ MimeDeck compares public certificates by SHA-256 fingerprint, shows which entrie
 
 ## Try MimeDeck
 
-This repository contains a **test build**. The manifest targets Thunderbird 140.0 through 162.*. Use a disposable profile first. The extension uses a privileged Thunderbird Experiment with full access.
+The manifest targets Thunderbird 140.0 through 162.*. Use a disposable profile first. The extension uses a privileged Thunderbird Experiment with full access.
 
-1. Download the [source archive](https://github.com/Lipskus/MimeDeck/archive/refs/heads/main.zip) and extract it, or clone this repository.
-2. Run the build from the repository root with Python 3. No third-party package is required to build the XPI.
+1. Download [**MimeDeck-0.9.8.xpi**](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/MimeDeck-0.9.8.xpi) and [SHA256SUMS](https://github.com/Lipskus/MimeDeck/releases/download/v0.9.8/SHA256SUMS) from the [release page](https://github.com/Lipskus/MimeDeck/releases/tag/v0.9.8).
+2. Verify the file using `sha256sum -c SHA256SUMS` or compare `Get-FileHash .\MimeDeck-0.9.8.xpi` on Windows with the published SHA-256.
 
-   ```sh
-   python3 build.py
-   ```
-
-3. In Thunderbird, open **Add-ons and Themes → Extensions → ⚙ → Install Add-on From File** and select `dist/MimeDeck-0.9.8.xpi`.
+3. In Thunderbird, open **Add-ons and Themes → Extensions → ⚙ → Install Add-on From File** and select `MimeDeck-0.9.8.xpi`.
 4. Open MimeDeck from the toolbar. Choose **Source folders → Add source** and start in **Audit**. Select a folder containing public recipient certificates and run **Sync now**.
 5. Open **Comparison**. Review the addresses, issuer, validity and fingerprint before enabling imports.
 
