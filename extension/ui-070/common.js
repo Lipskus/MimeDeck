@@ -9,6 +9,7 @@ function applyAppearance(settings){
 schemeQuery.addEventListener("change",()=>{if(state)applyAppearance(typeof draft!=="undefined"&&draft?.theme?draft:state.settings);});
 
 const iconPaths = {
+  coffee: "M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M17 10h2a3 3 0 0 1 0 6h-2 M2 22h17 M6 2c-2 2 2 2 0 4m5-4c-2 2 2 2 0 4m5-4c-2 2 2 2 0 4",
   home: "M3 10 12 3l9 7v11h-7v-7h-4v7H3z",
   cert: "M8 16v6l4-2 4 2v-6 M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M9 9l2 2 4-4",
   compare: "M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4",

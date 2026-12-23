@@ -208,6 +208,14 @@ function settingsView() {
     panel(tr(current[1], current[2]), "settings", el("div", { cls: "stack" }, settingsContent()))));
 }
 
+function coffeeLink() {
+  const label = tr("Postaw mi kawę", "Buy me a coffee");
+  return el("a", {
+    cls: "coffee", href: "https://buycoffee.to/lipskus", target: "_blank",
+    rel: "noopener noreferrer", title: label, "aria-label": label
+  }, icon("coffee"), el("span", {cls:"nav-label"}, label));
+}
+
 async function about() {
   await safe(async () => {
     const environment = await action("environment");
@@ -219,10 +227,12 @@ async function about() {
     ];
     modal(tr("Informacje o rozszerzeniu", "About the extension"),
       [el("div", { cls: "inline" }, el("img", {src:"icon.png", width:40, height:40, alt:""}), el("h2", {}, "MimeDeck")), metadata(rows),
-        el("div", {cls:"inline"},
-          el("a", {href:"https://github.com/Lipskus/MimeDeck", target:"_blank",rel:"noopener noreferrer"}, "GitHub · MPL 2.0"),
-          el("a", {cls:"coffee", href:"https://buycoffee.to/lipskus", target:"_blank",rel:"noopener noreferrer"},
-            "☕ " + tr("Postaw mi kawę","Buy me a coffee")))],
+        el("section", {cls:"author-panel", "aria-labelledby":"author-heading"},
+          el("div", {cls:"author-details"},
+            el("h3", {id:"author-heading"}, tr("O autorze", "About the author")),
+            el("a", {href:"https://github.com/Lipskus", target:"_blank", rel:"noopener noreferrer"}, "@Lipskus"),
+            el("a", {href:"https://github.com/Lipskus/MimeDeck", target:"_blank", rel:"noopener noreferrer"}, "GitHub · MPL 2.0")),
+          coffeeLink())],
       [button(tr("Kopiuj informacje", "Copy information"), () => safe(() => copy(rows.map(row => row.join(": ")).join("\n")))), closeButton()]);
   });
 }
@@ -457,6 +467,7 @@ function render() {
   nav.replaceChildren(...navigation.map(([view, glyph]) => el("a", {
     href: "#" + view, title: word(view), "aria-label": word(view), "aria-current": route.view === view ? "page" : null
   }, icon(glyph), el("span", { cls: "nav-label" }, word(view)))));
+  nav.append(el("div", {cls:"support-link"}, coffeeLink()));
   const views = { personal:personalView, accounts:personalView, tests:personalView, dashboard, certificates: () => certificates(), comparison: () => certificates(true), sources: sourceView,
     authorities, expiry, history: historyView, settings: settingsView };
   main.replaceChildren(...views[route.view]().flat());

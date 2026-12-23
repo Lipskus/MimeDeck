@@ -19,13 +19,17 @@ with sync_playwright() as pw:
  for scale in [100,125,150]:
   for w in [1280,950,720,520]:
    p.set_viewport_size(dict(width=w,height=650))
-   for lang,theme in [('pl','light'),('en','dark')]:
+   for lang,theme in [(l,t) for l in ('pl','de','es','it','fr','en') for t in ('light','dark')]:
     p.evaluate('([scale,language,theme])=>{Object.assign(state.settings,{scale,language,theme});render()}',[scale,lang,theme])
     for route in ['dashboard','sources','settings/appearance','comparison/all','settings/diagnostics']:
      p.evaluate('r=>{history.replaceState(null,"","#"+r);readRoute()}',route)
      diff=p.evaluate('document.documentElement.scrollWidth-innerWidth')
      assert diff<=1,(w,lang,scale,route,diff)
-     if route=='dashboard' and scale==100 and w==1280:p.screenshot(path='/tmp/demo-'+theme+'.png')
+     assert p.evaluate("""() => {
+       const a=document.querySelector('#nav .coffee');
+       return a.href==="https://buycoffee.to/lipskus" && a.title===a.getAttribute('aria-label') &&
+         a.scrollWidth<=a.clientWidth+1 && a.querySelector("svg").getBoundingClientRect().width>0;
+     }"""),(lang,theme,w,scale,route)
     p.evaluate('sourceDialog()')
     assert p.locator('.source-tile').count()==4
     assert p.evaluate("dialog.scrollWidth<=dialog.clientWidth+1&&dialog.getBoundingClientRect().bottom<=innerHeight+1")
@@ -42,5 +46,5 @@ with sync_playwright() as pw:
  p.get_by_role('checkbox').check()
  assert p.get_by_role('button',name='CSV').is_enabled()
  assert not errors,errors
- print('PASS 120 route/size/theme checks, provider dialog, Escape, theme switching and export opt-in')
+ print('PASS 720 route/size/theme checks, provider dialog, Escape, theme switching and export opt-in')
  b.close()

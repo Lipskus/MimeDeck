@@ -2,6 +2,7 @@
 // Local catalogs keyed by the English text. No remote translation service.
 const catalogs = {
   "de": {
+    "About the author": "Über den Autor",
     "Buy me a coffee": "Spendier mir einen Kaffee",
     " days": " Tage",
     "1 day": "1 Tag",
@@ -630,6 +631,7 @@ const catalogs = {
     "en-GB": "de-DE"
   },
   "fr": {
+    "About the author": "À propos de l’auteur",
     "Buy me a coffee": "Offrez-moi un café",
     " days": " jours",
     "1 day": "1 jour",
@@ -1258,6 +1260,7 @@ const catalogs = {
     "en-GB": "fr-FR"
   },
   "es": {
+    "About the author": "Sobre el autor",
     "Buy me a coffee": "Invítame a un café",
     " days": " días",
     "1 day": "1 día",
@@ -1886,6 +1889,7 @@ const catalogs = {
     "en-GB": "es-ES"
   },
   "it": {
+    "About the author": "Informazioni sull’autore",
     "Buy me a coffee": "Offrimi un caffè",
     " days": " giorni",
     "1 day": "1 giorno",

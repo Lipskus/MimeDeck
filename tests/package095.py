@@ -2,7 +2,7 @@
 import zipfile,json,hashlib,subprocess,tempfile,re,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-dist=root/'dist'/'MimeDeck-0.9.7.xpi'
+dist=root/'dist'/'MimeDeck-0.9.8.xpi'
 with tempfile.TemporaryDirectory() as d:
  target=Path(d)/'rebuilt.xpi'
  subprocess.run([sys.executable,str(root/'build.py'),'--output',str(target)],check=True)
@@ -12,7 +12,7 @@ with zipfile.ZipFile(dist) as z:
  names=z.namelist()
  assert len(set(names))==len(names)
  manifest=json.loads(z.read('manifest.json'))
- assert manifest['version']=='0.9.7'
+ assert manifest['version']=='0.9.8'
  assert set(manifest['permissions'])=={'storage','alarms','notifications'}
  assert manifest['optional_permissions']==['https://*/*']
  assert manifest['browser_specific_settings']['gecko']['id']=='smime-certificate-sync@sailman.eu'

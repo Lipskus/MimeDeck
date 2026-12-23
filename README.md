@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml"><img alt="Thunderbird tests" src="https://github.com/Lipskus/MimeDeck/actions/workflows/compatibility.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License MPL 2.0" src="https://img.shields.io/badge/license-MPL_2.0-173259"></a>
-  <img alt="Test build 0.9.7" src="https://img.shields.io/badge/test_build-0.9.7-2261e4">
+  <img alt="Test build 0.9.8" src="https://img.shields.io/badge/test_build-0.9.8-2261e4">
 </p>
 <p align="center"><a href="#try-mimedeck">Get started</a> · <a href="#certificate-sources">Sources</a> · <a href="#security-and-privacy">Security</a> · <a href="docs/guide-pl.md">Polski</a> · <a href="https://buycoffee.to/lipskus">☕ Buy me a coffee</a></p>
 
@@ -27,7 +27,7 @@ This repository contains a **test build**. The manifest targets Thunderbird 140.
    python3 build.py
    ```
 
-3. In Thunderbird, open **Add-ons and Themes → Extensions → ⚙ → Install Add-on From File** and select `dist/MimeDeck-0.9.7.xpi`.
+3. In Thunderbird, open **Add-ons and Themes → Extensions → ⚙ → Install Add-on From File** and select `dist/MimeDeck-0.9.8.xpi`.
 4. Open MimeDeck from the toolbar. Choose **Source folders → Add source** and start in **Audit**. Select a folder containing public recipient certificates and run **Sync now**.
 5. Open **Comparison**. Review the addresses, issuer, validity and fingerprint before enabling imports.
 
@@ -117,7 +117,7 @@ See the [test guide](docs/testing.md) for native scenarios, dependencies and rem
 
 [Report a problem](https://github.com/Lipskus/MimeDeck/issues) with your operating system, Thunderbird version, MimeDeck version and reproduction steps. Never attach private keys, passwords, a real profile or unredacted diagnostics.
 
-If MimeDeck made your work easier, you can [**buy me a coffee**](https://buycoffee.to/lipskus). The same link is available under **About**. Support is optional and unlocks no features.
+If MimeDeck made your work easier, you can [**buy me a coffee**](https://buycoffee.to/lipskus). In Thunderbird, look below **Settings** in the sidebar or open **About → About the author**. Support is optional and unlocks no features.
 
 <details>
 <summary>Where to find the support link in Thunderbird</summary>

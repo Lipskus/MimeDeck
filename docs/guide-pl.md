@@ -1,4 +1,4 @@
-# MimeDeck 0.9.7
+# MimeDeck 0.9.8
 
 [README in English](../README.md) · [Postaw mi kawę](https://buycoffee.to/lipskus)
 
@@ -6,9 +6,11 @@ Wersja testowa do zarządzania certyfikatami S/MIME w Thunderbirdzie. Zmiana naz
 
 Dodatek korzysta z Experiment API z pełnym dostępem. Przed odinstalowaniem odłącz źródła WebDAV. [Testy i ograniczenia](testing.md).
 
+Przycisk **Postaw mi kawę** znajdziesz pod ustawieniami w lewym menu oraz w sekcji **Informacje → O autorze**.
+
 ## Instalacja i pierwsze uruchomienie
 
-1. W Thunderbird otwórz **Menu → Dodatki i motywy → Rozszerzenia**. Z menu zębatki wybierz **Zainstaluj dodatek z pliku** i wskaż plik `MimeDeck-0.9.7.xpi`.
+1. W Thunderbird otwórz **Menu → Dodatki i motywy → Rozszerzenia**. Z menu zębatki wybierz **Zainstaluj dodatek z pliku** i wskaż plik `MimeDeck-0.9.8.xpi`.
 2. Gdy kompilacja Thunderbirda wymaga podpisu dla stałej instalacji, do przeglądu użyj **Debuguj dodatki → Wczytaj tymczasowy dodatek** i wskaż XPI lub `extension/manifest.json`. Instalacja tymczasowa obowiązuje do ponownego uruchomienia Thunderbirda.
 3. Kliknij ikonę certyfikatu na pasku i wybierz **Otwórz panel**. Panel otworzysz również z ustawień dodatku.
 4. Jeżeli chcesz synchronizować certyfikaty odbiorców, w kreatorze wybierz HTTPS, WebDAV, folder lokalny, dysk mapowany lub ścieżkę UNC, np. `\\files.example.org\PKI\Certyfikaty`. Dostęp do udziału działa w kontekście konta Windows uruchamiającego Thunderbird.

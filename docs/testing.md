@@ -1,6 +1,6 @@
 # Testing MimeDeck
 
-Run all examples from the project root. The historical digits in test filenames identify the original regression suite. The current target is 0.9.7.
+Run all examples from the project root. The historical digits in test filenames identify the original regression suite. The current target is 0.9.8.
 
 ## Local verification
 
