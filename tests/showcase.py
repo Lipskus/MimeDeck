@@ -1,5 +1,5 @@
 """Capture actual MimeDeck panels in a disposable Thunderbird profile."""
-from lab095 import *
+from profile_lab import *
 import sys
 out=ROOT/'docs/images'
 out.mkdir(parents=True,exist_ok=True)

@@ -45,15 +45,15 @@ jobs:
         run: |
           python3 ci/test_release.py
           python3 build.py
-          python3 tests/package095.py
+          python3 tests/package_checks.py
           for suite in tests/*.cjs; do node "$suite"; done
       - name: Simulated UI regression
         run: |
           python3 -m venv .venv
           .venv/bin/pip install playwright==1.56.0
           .venv/bin/python -m playwright install --with-deps chromium --only-shell
-          .venv/bin/python tests/ui071.py
-          .venv/bin/python tests/ui090.py
+          .venv/bin/python tests/dashboard.py
+          .venv/bin/python tests/ui_layout.py
       - name: Determine release eligibility and hash the tested XPI
         id: candidate
         env:
@@ -67,6 +67,7 @@ jobs:
           path: |
             dist/MimeDeck-*.xpi
             dist/SHA256SUMS
+            dist/notes.md
           if-no-files-found: error
           retention-days: 14
   native:

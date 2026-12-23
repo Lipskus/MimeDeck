@@ -1,6 +1,6 @@
 # Testing MimeDeck
 
-Run all examples from the project root. The historical digits in test filenames identify the original regression suite. The current target comes from `extension/manifest.json`.
+Run all examples from the project root. The current target comes from `extension/manifest.json`.
 
 ## Local verification
 
@@ -18,13 +18,13 @@ The suite uses generated keys and temporary profiles. The TLS, WebDAV and SMTP f
 | --- | --- |
 | test-ca.sh | CA chain and trust, policy, sources, TLS, WebDAV, credentials, compose windows, renewal and alerts |
 | languages.py | All six locales, dashboard, icon, settings, About links, diagnostic counts and restart |
-| matrix095.py | Aliases, duplicate import, validity windows, certificate purpose and independent identities |
-| mail095.py | Signed, encrypted messages through a local SMTP sink, two profiles and reading mail after key rotation |
-| perf095.py | Scans of 100 and 1,000 certificates and recipient rechecks. Timings are diagnostic. |
-| upgrade095.py | Migration from an earlier XPI, saved settings, NSS, WebDAV and removal |
-| ui071.py and ui090.py | Simulated extension API in Chromium, navigation, layouts, themes and export consent |
+| certificate_matrix.py | Aliases, duplicate import, validity windows, certificate purpose and independent identities |
+| secure_mail.py | Signed, encrypted messages through a local SMTP sink, two profiles and reading mail after key rotation |
+| performance.py | Scans of 100 and 1,000 certificates and recipient rechecks. Timings are diagnostic. |
+| profile_upgrade.py | Migration from an earlier XPI, saved settings, NSS, WebDAV and removal |
+| dashboard.py and ui_layout.py | Simulated extension API in Chromium, navigation, layouts, themes and export consent |
 
-To run migration separately, place the original `SMIME-Certificate-Sync-0.9.6.xpi` in `dist/` and run `python3 tests/upgrade095.py "$TB"`. This historical binary is excluded from the public repository. For UI tests install Python Playwright and Chromium as shown in the workflow. Set CHROMIUM only to override the bundled browser.
+To run migration separately, place the original `SMIME-Certificate-Sync-0.9.6.xpi` in `dist/` and run `python3 tests/profile_upgrade.py "$TB"`. This historical binary is excluded from the public repository. For UI tests install Python Playwright and Chromium as shown in the workflow. Set CHROMIUM only to override the bundled browser.
 
 ## Compatibility checks
 
@@ -32,9 +32,9 @@ The daily schedule and code changes exercise the latest builds in four channels.
 
 ## Automatic releases
 
-1. Increase `version` in `extension/manifest.json` using three numeric components. Merge the change into `main`.
+1. Add a `## X.Y.Z` section to [CHANGELOG.md](../CHANGELOG.md) with the changes users will notice. Increase `version` in `extension/manifest.json` using three numeric components. Merge the change into `main`.
 2. The package job builds the XPI, checks reproducibility, runs unit and UI tests and records the SHA-256. The ESR, stable, Beta and Daily jobs each verify that artifact before testing. Only a disposable copy can have its compatibility ceiling raised.
-3. After all checks pass, [auto-release.yml](../.github/workflows/auto-release.yml) downloads the original artifact without rebuilding, verifies its digest and manifest, and creates a stable Latest release tagged `vX.Y.Z` at the tested commit. GitHub generates change notes. The job verifies both downloads after publication.
+3. After all checks pass, [auto-release.yml](../.github/workflows/auto-release.yml) downloads the original artifact without rebuilding, verifies its digest and manifest, and creates a stable Latest release tagged `vX.Y.Z` at the tested commit. The release notes use the matching changelog section and compatibility range from the manifest. The job verifies the published notes, XPI, checksum file and update feed. A separate test installs the previous release and checks the public update channel in a disposable profile.
 
 Existing tags and older versions are skipped. Scheduled runs, pull requests and partial test matrices cannot publish. The release job checks that the tested commit is still at the tip of main.
 

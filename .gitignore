@@ -14,3 +14,12 @@ tests/catest/*
 *.tar.xz
 .env
 .venv/
+
+# Local Thunderbird builds and verification output
+/[0-9]*.[0-9]*/
+/[0-9]*.[0-9]*.log
+/probe.xpi
+/candidate/
+/verify/
+.DS_Store
+Thumbs.db

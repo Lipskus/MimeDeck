@@ -1,5 +1,5 @@
 """Verify persistence, translated views, support links and NSS diagnostics."""
-from lab095 import *
+from profile_lab import *
 import sys
 titles={'en':'Overview','pl':'Przegląd','de':'Übersicht','fr':'Vue d’ensemble','es':'Resumen','it':'Panoramica'}
 with tempfile.TemporaryDirectory() as td:

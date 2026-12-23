@@ -1,4 +1,4 @@
-from lab095 import *
+from profile_lab import *
 import sys
 with tempfile.TemporaryDirectory() as td:
  lab=Lab(td)

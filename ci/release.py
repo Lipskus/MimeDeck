@@ -26,8 +26,36 @@ def decision(version, tags, previous=None):
     return True, "new release"
 
 
+def render_notes(version, changes, gecko):
+    number = parts(version)
+    sections = re.split(r"^##[ \t]+", changes, flags=re.M)[1:]
+    entries = [s.partition("\n")[2].strip() for s in sections
+               if s.partition("\n")[0].strip() == version]
+    if len(entries) != 1 or not entries[0]:
+        raise ValueError(f"Expected one non-empty ## {version} section in CHANGELOG.md")
+    low = gecko["strict_min_version"].removesuffix(".0")
+    high = gecko["strict_max_version"].removesuffix(".*")
+    upgrade = ("For automatic updates, install the latest release over your existing copy."
+               if number < (0, 9, 9) else
+               "If you have 0.9.8 or earlier, install the XPI once over your current copy. "
+               "From 0.9.9 onward, Thunderbird follows your add-on update settings.")
+    heading = "What’s included" if number == (0, 9, 8) else "What’s new"
+    return (f"### {heading}\n\n{entries[0]}\n\n"
+            f"### Installation · Thunderbird {low}–{high}\n\n"
+            f"Download **MimeDeck-{version}.xpi** from **Assets**. In Thunderbird, open "
+            "**Add-ons and Themes → ⚙ → Install Add-on From File** and select the XPI.\n\n"
+            f"{upgrade}\n\n"
+            "MimeDeck uses a Thunderbird Experiment with full access. Back up your profile "
+            "before changing certificate trust or key assignments. Start in **Audit** to preview changes.\n\n"
+            "Local checks do not establish online revocation status. Disconnect WebDAV sources before "
+            "uninstalling to remove saved logins.\n\n"
+            "[User guide](https://github.com/Lipskus/MimeDeck#readme) · "
+            "[Instrukcja po polsku](https://github.com/Lipskus/MimeDeck/blob/main/docs/guide-pl.md)\n")
+
+
 def plan():
-    version = json.loads(Path("extension/manifest.json").read_text())["version"]
+    manifest = json.loads(Path("extension/manifest.json").read_text())
+    version = manifest["version"]
     parts(version)
     package = Path("dist", f"MimeDeck-{version}.xpi")
     digest = hashlib.sha256(package.read_bytes()).hexdigest()
@@ -47,6 +75,10 @@ def plan():
                 parts(previous)
             tags = subprocess.check_output(["git", "tag", "-l", "v*"], text=True).splitlines()
             publish, reason = decision(version, tags, previous)
+    if publish:
+        notes = render_notes(version, Path("CHANGELOG.md").read_text(encoding="utf-8"),
+                             manifest["browser_specific_settings"]["gecko"])
+        (package.parent / "notes.md").write_text(notes, encoding="utf-8")
     summary = f"MimeDeck {version} — {reason}. SHA-256 `{digest}`."
     print(summary)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:

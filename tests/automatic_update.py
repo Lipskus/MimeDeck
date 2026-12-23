@@ -4,7 +4,7 @@ import hashlib
 import sys
 import tempfile
 import time
-from lab095 import Lab, client
+from profile_lab import Lab, client
 
 binary, old, before, target, digest = sys.argv[1:]
 addon = 'smime-certificate-sync@sailman.eu'

@@ -15,7 +15,7 @@ run_case(){
   fi
 }
 run_case integration bash tests/test-ca.sh "$bin"
-for suite in languages matrix095 mail095 perf095; do
+for suite in languages certificate_matrix secure_mail performance; do
   run_case "$suite" python3 -u "tests/$suite.py" "$bin"
 done
 exit "$rc"

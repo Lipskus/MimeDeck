@@ -1,4 +1,4 @@
-from lab095 import *
+from profile_lab import *
 import sys
 for ver in sys.argv[2:] or ['0.9.6']:
  with tempfile.TemporaryDirectory() as td:

@@ -73,12 +73,14 @@ jobs:
             echo "main has advanced. Run all channels on current main with publish enabled." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          printf 'Install **%s** from Assets in Thunderbird via Add-ons and Themes → Install Add-on From File. This extension uses a privileged Experiment with full access. From 0.9.9 Thunderbird checks GitHub Releases for updates according to your add-on settings.\n\nSHA-256 `%s`\n\n[Compatibility checks](%s/%s/actions/runs/%s) · [Documentation](%s/%s/tree/%s#readme)\n' "$file" "$EXPECTED" "$GITHUB_SERVER_URL" "$GH_REPO" "$GITHUB_RUN_ID" "$GITHUB_SERVER_URL" "$GH_REPO" "$GITHUB_SHA" > notes.md
+          test -s candidate/notes.md
           gh release create "$tag" "candidate/$file" candidate/SHA256SUMS candidate/updates.json \
             --target "$GITHUB_SHA" --latest --title "MimeDeck $VERSION" \
-            --notes "$(cat notes.md)" --generate-notes --notes-start-tag "$latest"
+            --notes-file candidate/notes.md
           gh api "repos/$GH_REPO/releases/latest" | jq -e --arg tag "$tag" '
             .tag_name == $tag and .draft == false and .prerelease == false'
+          gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --rawfile notes candidate/notes.md '
+            (.body | gsub("\\r"; "") | sub("\\n+$"; "")) == ($notes | sub("\\n+$"; ""))'
           gh release download "$tag" -D verify
           cmp candidate/updates.json verify/updates.json
           cmp candidate/SHA256SUMS verify/SHA256SUMS

@@ -1,4 +1,4 @@
-from lab095 import *
+from profile_lab import *
 import sys,socketserver,threading,smtplib
 # Disposable loopback-only SMTP sink. Never routes mail off this host.
 def deliver(raw,addr,path):

@@ -8,7 +8,7 @@
   <a href="LICENSE"><img alt="License MPL 2.0" src="https://img.shields.io/badge/license-MPL_2.0-173259"></a>
   <a href="https://github.com/Lipskus/MimeDeck/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Lipskus/MimeDeck"></a>
 </p>
-<p align="center"><a href="#try-mimedeck">Get started</a> · <a href="#certificate-sources">Sources</a> · <a href="#security-and-privacy">Security</a> · <a href="docs/guide-pl.md">Polski</a> · <a href="https://buycoffee.to/lipskus">☕ Buy me a coffee</a></p>
+<p align="center"><a href="#try-mimedeck">Get started</a> · <a href="CHANGELOG.md">What’s new</a> · <a href="#certificate-sources">Sources</a> · <a href="#security-and-privacy">Security</a> · <a href="docs/guide-pl.md">Polski</a> · <a href="https://buycoffee.to/lipskus">☕ Buy me a coffee</a></p>
 
 A colleague renews a certificate. The new file is on the team share, the old one is still in your profile, and both carry the same address. **Which one will Thunderbird use?**
 
@@ -102,13 +102,13 @@ Choose **Settings → Appearance and language**. English and Polish are joined b
 
 ```sh
 python3 build.py
-python3 tests/package095.py
+python3 tests/package_checks.py
 for suite in tests/*.cjs; do node "$suite"; done
 ```
 
 The [compatibility workflow](.github/workflows/compatibility.yml) checks ESR, stable, Beta and Daily on Linux x86-64. Select **Run workflow → archive** for all stable and ESR point releases in the declared range. Above the manifest ceiling, a separate CI build raises only the upper version limit. A successful probe does not extend official compatibility.
 
-A version increase on `main` triggers [automatic publication](docs/testing.md#automatic-releases) once the package, UI and all four Thunderbird channels pass.
+A version increase on `main` with a matching [changelog entry](CHANGELOG.md) triggers [automatic publication](docs/testing.md#automatic-releases) once the package, UI and all four Thunderbird channels pass.
 
 See the [test guide](docs/testing.md) for native scenarios, dependencies and remaining manual checks. Screenshots come from Thunderbird 162.0 using synthetic data.
 

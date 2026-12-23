@@ -1,6 +1,6 @@
 # MimeDeck
 
-[README in English](../README.md) · [Postaw mi kawę](https://buycoffee.to/lipskus)
+[README in English](../README.md) · [Historia zmian](../CHANGELOG.md) · [Postaw mi kawę](https://buycoffee.to/lipskus)
 
 Dodatek do zarządzania certyfikatami S/MIME w Thunderbirdzie. Zmiana nazwy zachowuje identyfikator dodatku, ustawienia i konfigurację źródeł. W menu **Ustawienia → Wygląd i język** dostępne są języki polski, angielski, niemiecki, francuski, hiszpański i włoski. Cztery nowe tłumaczenia wymagają korekty językowej.
 
@@ -69,7 +69,7 @@ Brak odczytu pozostawia ostatnie wyniki do podglądu. Po zdarzeniu powrotu sieci
 - Podsumowanie importu sprawdza pierwsze cztery pary adres–odcisk. Przycisk „Sprawdź kolejne” ładuje następne. Wynik dotyczy wyszukiwania w Thunderbirdzie w chwili kontroli. Po operacji w tle otwórz diagnostykę adresu. Otwarte okna pisania odświeżają się po zmianie.
 - Przy NSS -8179 sprawdź łańcuch z administratorem, potem użyj **Urzędy CA → Sprawdź ponownie** i ponów diagnostykę. Wtyczka nie zmienia zaufania w trakcie tej kontroli.
 - Kontrola przy pisaniu uwzględnia pominięte wpisy w mianowniku i błędy w liczbie niesprawdzonych adresów.
-- Testy lokalne uruchom z katalogu projektu poleceniami `node tests/regression-071.cjs` oraz `node tests/expiry-stages.cjs`. Test UI z atrapą API wymaga Python, Playwright i Chromium. Uruchom `python tests/ui071.py`.
+- Testy lokalne uruchom z katalogu projektu poleceniami `node tests/inventory.cjs` oraz `node tests/expiry-stages.cjs`. Test UI z atrapą API wymaga Python, Playwright i Chromium. Uruchom `python tests/dashboard.py`.
 
 ## Wersja 0.7.0 • Przypomnienia o wygasaniu
 
