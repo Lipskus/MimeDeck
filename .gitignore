@@ -1,0 +1,16 @@
+dist/
+report/
+__pycache__/
+*.py[cod]
+*.key
+*.csr
+*.srl
+*.p12
+*.pfx
+tests/fixtures/*
+!tests/fixtures/make.sh
+tests/catest/*
+!tests/catest/mk.sh
+*.tar.xz
+.env
+.venv/

@@ -1,0 +1,234 @@
+[
+  {
+    "namespace": "smimeNative",
+    "functions": [
+      {
+        "name": "policy",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "chooseFolder",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "browse",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "root",
+            "type": "string"
+          },
+          {
+            "name": "relative",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "scanSource",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "source",
+            "type": "object",
+            "additionalProperties": {
+              "type": "any"
+            }
+          }
+        ]
+      },
+      {
+        "name": "cancel",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "inventory",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "countOnly",
+            "type": "boolean",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "inspectFile",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "base64",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "importSource",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "source",
+            "type": "object",
+            "additionalProperties": {
+              "type": "any"
+            }
+          },
+          {
+            "name": "relative",
+            "type": "string"
+          },
+          {
+            "name": "fingerprint",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "importFile",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "base64",
+            "type": "string"
+          },
+          {
+            "name": "fingerprint",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "recipient",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "personal",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "assignPersonal",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "request",
+            "type": "any"
+          }
+        ]
+      },
+      {
+        "name": "personalManager",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "fingerprints",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "name": "caOperation",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "req",
+            "type": "any"
+          }
+        ]
+      },
+      {
+        "name": "davLogin",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "op",
+            "type": "string"
+          },
+          {
+            "name": "ref",
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "path",
+            "type": "string"
+          },
+          {
+            "name": "user",
+            "type": "string"
+          },
+          {
+            "name": "secret",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "configureCompose",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "config",
+            "type": "any"
+          }
+        ]
+      },
+      {
+        "name": "consumeRecipient",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "expiryDates",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      }
+    ]
+  }
+]

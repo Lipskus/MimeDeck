@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MimeDeck</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../core.js"></script>
+  <script defer src="../translations.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="dialogs.js"></script>
+  <script defer src="personal.js"></script>
+  <script defer src="authorities.js"></script>
+  <script defer src="sources.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header id="bar"></header>
+  <div class="workspace">
+    <nav id="nav" aria-label="Nawigacja"></nav>
+    <main id="main" aria-live="polite"><p class="loading">Ładowanie…</p></main>
+  </div>
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

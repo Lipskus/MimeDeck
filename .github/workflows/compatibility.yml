@@ -1,0 +1,82 @@
+name: Thunderbird compatibility
+on:
+  push:
+    branches: [main]
+    paths: ['extension/**', 'tests/**', 'ci/**', 'build.py', '.github/workflows/compatibility.yml']
+  pull_request:
+  schedule:
+    - cron: '42 5 * * *'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Select builds. Archive includes every supported stable and ESR point release.'
+        type: choice
+        default: channels
+        options: [channels, stable, esr, beta, daily, archive]
+permissions:
+  contents: read
+concurrency:
+  group: compatibility-${{ github.ref }}-${{ inputs.scope || 'channels' }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      builds: ${{ steps.plan.outputs.builds }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          SCOPE: ${{ inputs.scope || 'channels' }}
+        run: python3 ci/plan.py
+      - name: Build, validate and run unit tests
+        run: |
+          python3 build.py
+          python3 tests/package095.py
+          for suite in tests/*.cjs; do node "$suite"; done
+      - name: Simulated UI regression
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium --only-shell
+          .venv/bin/python tests/ui071.py
+          .venv/bin/python tests/ui090.py
+  native:
+    needs: package
+    name: Thunderbird ${{ matrix.channel }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        channel: ${{ fromJSON(needs.package.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: resolve
+        env:
+          CHANNEL: ${{ matrix.channel }}
+        run: python3 ci/thunderbird.py resolve "$CHANNEL"
+      - name: Verify Mozilla archive and build disposable XPI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-cryptography libgtk-3-0t64 libasound2t64 libdbus-glib-1-2 iproute2
+          python3 ci/thunderbird.py install
+          python3 build.py
+          python3 ci/thunderbird.py prepare
+      - name: Test disposable profiles on loopback
+        env:
+          VERSION: ${{ steps.resolve.outputs.version }}
+        run: bash ci/offline.sh "$VERSION/thunderbird/thunderbird"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compatibility-${{ matrix.channel }}
+          path: report/
+          retention-days: 14
+          if-no-files-found: warn

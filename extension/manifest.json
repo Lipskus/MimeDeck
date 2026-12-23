@@ -1,0 +1,35 @@
+{
+  "manifest_version": 2,
+  "homepage_url": "https://github.com/Lipskus/MimeDeck",
+  "name": "MimeDeck",
+  "description": "__MSG_extensionDescription__",
+  "version": "0.9.7",
+  "default_locale": "en",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "smime-certificate-sync@sailman.eu",
+      "strict_min_version": "140.0",
+      "strict_max_version": "162.*"
+    }
+  },
+  "permissions": ["storage", "alarms", "notifications"],
+  "optional_permissions": ["https://*/*"],
+  "background": { "scripts": ["core.js", "translations.js", "bridge.js", "https.js", "providers.js", "alerts.js", "background.js"] },
+  "browser_action": {
+    "default_title": "MimeDeck",
+    "default_icon": "ui-070/icon.png",
+    "default_popup": "ui-070/popup.html"
+  },
+  "options_ui": { "page": "ui-070/index.html", "open_in_tab": true },
+  "icons": { "48": "ui-070/icon.png", "96": "ui-070/icon.png" },
+  "experiment_apis": {
+    "smimeNative": {
+      "schema": "experiments/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["smimeNative"]],
+        "script": "experiments/native.js"
+      }
+    }
+  }
+}
