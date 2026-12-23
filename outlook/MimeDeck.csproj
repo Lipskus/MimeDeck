@@ -14,8 +14,7 @@
     <LoadBehavior>3</LoadBehavior>
     <FriendlyName>MimeDeck</FriendlyName>
     <OfficeApplicationDescription>Audit public S/MIME certificates</OfficeApplicationDescription>
-    <VSTO_TrustAssembliesLocation>true</VSTO_TrustAssembliesLocation>
-    <SignManifests>false</SignManifests>
+    <SignManifests>true</SignManifests>
     <ApplicationVersion>0.1.0.0</ApplicationVersion>
     <BootstrapperEnabled>false</BootstrapperEnabled>
     <VSToolsPath Condition="'$(VSToolsPath)'==''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
